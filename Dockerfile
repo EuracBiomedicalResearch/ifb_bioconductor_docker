@@ -25,21 +25,22 @@ RUN wget -nv "https://www.nitrc.org/frs/download.php/11937/$FILE" \
     && rm -Rf solar851
 # RUN scripts/install-solar.sh
 
-## Install dependencies of Haplopainter
-ARG PLIB="/usr/local/"
-RUN cpanm -L $PLIB --notest --reinstall Cairo \
-    && cpanm -L $PLIB --reinstall Data::Dumper \
-    && cpanm -L $PLIB --reinstall DBI \
-    && cpanm -L $PLIB --reinstall File::Basename \
-    && cpanm -L $PLIB --force --reinstall File::Spec::Functions \
-    && cpanm -L $PLIB --force --notest Gtk2 \
-    && cpanm -L $PLIB --reinstall Math::Trig \
-    && cpanm -L $PLIB --reinstall Sort::Naturally \
-    && cpanm -L $PLIB --reinstall Storable \
-    && cpanm -L $PLIB --reinstall --force Tk \
-    && echo "PERL5LIB=/usr/local/lib/perl5:$PERL5LIB" >> /usr/local/lib/R/etc/Renviron.site
+## Removing PERL5 dependencies, because Gtk2 is no longer supported.
+# ## Install dependencies of Haplopainter
+# ARG PLIB="/usr/local/"
+# RUN cpanm -L $PLIB --notest --reinstall Cairo \
+#     && cpanm -L $PLIB --reinstall Data::Dumper \
+#     && cpanm -L $PLIB --reinstall DBI \
+#     && cpanm -L $PLIB --reinstall File::Basename \
+#     && cpanm -L $PLIB --force --reinstall File::Spec::Functions \
+#     && cpanm -L $PLIB --force --notest Gtk2 \
+#     && cpanm -L $PLIB --reinstall Math::Trig \
+#     && cpanm -L $PLIB --reinstall Sort::Naturally \
+#     && cpanm -L $PLIB --reinstall Storable \
+#     && cpanm -L $PLIB --reinstall --force Tk \
+#     && echo "PERL5LIB=/usr/local/lib/perl5:$PERL5LIB" >> /usr/local/lib/R/etc/Renviron.site
 
-ENV PERL5LIB="/usr/local/lib/perl5"
+# ENV PERL5LIB="/usr/local/lib/perl5"
 
 ## Install tinytex
 USER rstudio
