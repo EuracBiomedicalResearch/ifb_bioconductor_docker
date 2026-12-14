@@ -11,18 +11,18 @@ WORKDIR /home/rstudio
 # COPY --chown=rstudio:rstudio . /home/rstudio/
 
 ## Install additional system requirements
-RUN apt-get update \
-    && apt-get install -y cpanminus
+# RUN apt-get update \
+#     && apt-get install -y cpanminus
 
 ## Install SOLAR
-ARG FILE="solar-eclipse-8.5.1-beta-static-linux.zip"
-RUN wget -nv "https://www.nitrc.org/frs/download.php/11937/$FILE" \
-    && unzip $FILE \
-    && rm $FILE \
-    && cd solar851 \
-    && chmod +x install_solar \
-    && ./install_solar /opt/appl/solr/8.5.1 /usr/local/bin solar \
-    && rm -Rf solar851
+# ARG FILE="solar-eclipse-8.5.1-beta-static-linux.zip"
+# RUN wget -nv "https://www.nitrc.org/frs/download.php/11937/$FILE" \
+#     && unzip $FILE \
+#     && rm $FILE \
+#     && cd solar851 \
+#     && chmod +x install_solar \
+#     && ./install_solar /opt/appl/solr/8.5.1 /usr/local/bin solar \
+#     && rm -Rf solar851
 # RUN scripts/install-solar.sh
 
 ## Removing PERL5 dependencies, because Gtk2 is no longer supported.
